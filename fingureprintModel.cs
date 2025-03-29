@@ -8,7 +8,7 @@ namespace IMIDesktopApp
 {
     public class fingureprintModel
     {
-        public int Id { get; set; }
+        public int Id { get; set; } 
         public Nullable<int> BiomatricLogId { get; set; }
         public Nullable<int> Hand { get; set; }
         public Nullable<int> FingerType { get; set; }
