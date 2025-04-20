@@ -135,7 +135,7 @@ namespace IMIDesktopApp
                         string imagePath = Convert.ToString(data.Hand + "-" + data.FingerType + "-" + data.PositionOfFingerprint + ".jpg");
                         cmd.CommandText = CheckIfRecordExists(con, data) ?
                             "UPDATE BiomatricFingerprintMapping SET FingerprintImagePath = @FingerprintImagePath, UpdatedTime = @UpdatedTime WHERE Hand = @Hand AND FingerType = @FingerType AND PositionOfFingerprint = @PositionOfFingerprint and BiomatricLogId = @BiomatricLogId" :
-                            "INSERT INTO BiomatricFingerprintMapping (BiomatricLogId, Hand, FingerType, PositionOfFingerprint, FingerprintImagePath, CreatedTime, UpdatedTime) VALUES (@BiomatricLogId, @Hand, @FingerType, @PositionOfFingerprint, @FingerprintImage, @CreatedTime, @UpdatedTime)";
+                            "INSERT INTO BiomatricFingerprintMapping (BiomatricLogId, Hand, FingerType, PositionOfFingerprint, FingerprintImagePath, CreatedTime, UpdatedTime) VALUES (@BiomatricLogId, @Hand, @FingerType, @PositionOfFingerprint, @FingerprintImagePath, @CreatedTime, @UpdatedTime)";
 
                         cmd.Parameters.AddWithValue("@BiomatricLogId", data.BiomatricLogId);
                         cmd.Parameters.AddWithValue("@Hand", data.Hand);
