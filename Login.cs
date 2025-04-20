@@ -94,7 +94,7 @@ namespace IMIDesktopApp
 
         private string UploadImageBytes(byte[] imageBytes, string folderName, string fileName)
         {
-            string baseUrl = "https://localhost:44309"; // replace with your MVC project's running URL
+            string baseUrl = "https://app.imiinfinitycare.com"; // replace with your MVC project's running URL
             string requestUrl = $"{baseUrl}/FileUpload/UploadImage?folderName={Uri.EscapeDataString(folderName)}";
 
             using (var client = new HttpClient())
