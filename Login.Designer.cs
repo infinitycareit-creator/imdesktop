@@ -32,6 +32,7 @@
             this.btnsubmit = new System.Windows.Forms.Button();
             this.txtBiometricid = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.syncData = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lblStatus
@@ -47,9 +48,9 @@
             // 
             this.btnsubmit.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnsubmit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnsubmit.Location = new System.Drawing.Point(335, 242);
+            this.btnsubmit.Location = new System.Drawing.Point(197, 242);
             this.btnsubmit.Name = "btnsubmit";
-            this.btnsubmit.Size = new System.Drawing.Size(111, 30);
+            this.btnsubmit.Size = new System.Drawing.Size(214, 30);
             this.btnsubmit.TabIndex = 6;
             this.btnsubmit.Text = "SUBMIT";
             this.btnsubmit.UseVisualStyleBackColor = false;
@@ -76,11 +77,24 @@
             this.label1.Text = "Enter user biometric ID";
             this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
+            // syncData
+            // 
+            this.syncData.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.syncData.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.syncData.Location = new System.Drawing.Point(417, 242);
+            this.syncData.Name = "syncData";
+            this.syncData.Size = new System.Drawing.Size(187, 30);
+            this.syncData.TabIndex = 8;
+            this.syncData.Text = "Sync Data";
+            this.syncData.UseVisualStyleBackColor = false;
+            this.syncData.Click += new System.EventHandler(this.syncData_Click);
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.syncData);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.btnsubmit);
             this.Controls.Add(this.txtBiometricid);
@@ -98,5 +112,6 @@
         private System.Windows.Forms.Button btnsubmit;
         private System.Windows.Forms.TextBox txtBiometricid;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button syncData;
     }
 }

@@ -1,11 +1,14 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -57,6 +60,150 @@ namespace IMIDesktopApp
                 }
             }
         }
+
+
+        private void syncData_Click(object sender, EventArgs e)
+        {
+
+            string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
+            if (!Directory.Exists(folderPath))
+            {
+                MessageBox.Show("No offline data to sync.");
+                return;
+            }
+
+            foreach (string file in Directory.GetFiles(folderPath, "*.json"))
+            {
+                try
+                {
+                    string json = File.ReadAllText(file);
+                    var data = JsonConvert.DeserializeObject<fingureprintModel>(json);
+                    if (data != null)
+                    {
+                    bool sucess=    SaveFingerprintToDatabase(data); // sync to DB
+                        if(sucess)File.Delete(file); // remove file after sync
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error syncing file: " + file + "\n" + ex.Message);
+                }
+            }
+            MessageBox.Show("Sync completed.");
+        }
+
+        private string UploadImageBytes(byte[] imageBytes, string folderName, string fileName)
+        {
+            string baseUrl = "https://localhost:44309"; // replace with your MVC project's running URL
+            string requestUrl = $"{baseUrl}/FileUpload/UploadImage?folderName={Uri.EscapeDataString(folderName)}";
+
+            using (var client = new HttpClient())
+            using (var content = new MultipartFormDataContent())
+            {
+                var stream = new MemoryStream(imageBytes);
+                var fileContent = new StreamContent(stream);
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg");
+
+                content.Add(fileContent, "file", fileName);
+
+                HttpResponseMessage response = client.PostAsync(requestUrl, content).Result; // synchronous call
+
+                if (response.IsSuccessStatusCode)
+                {
+                    string json = response.Content.ReadAsStringAsync().Result; // synchronous read
+                    dynamic result = Newtonsoft.Json.JsonConvert.DeserializeObject(json);
+                    return result.path;
+                }
+                else
+                {
+                    throw new Exception($"Upload failed: {response.StatusCode}");
+                }
+            }
+        }
+
+        public  bool SaveFingerprintToDatabase(fingureprintModel data)
+        {
+            try
+            {
+                string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                using (SqlConnection con = new SqlConnection(connStr))
+                {
+                    using (SqlCommand cmd = con.CreateCommand())
+                    {
+                        con.Open();
+
+                        string imagePath = Convert.ToString(data.Hand + "-" + data.FingerType + "-" + data.PositionOfFingerprint + ".jpg");
+                        cmd.CommandText = CheckIfRecordExists(con, data) ?
+                            "UPDATE BiomatricFingerprintMapping SET FingerprintImagePath = @FingerprintImagePath, UpdatedTime = @UpdatedTime WHERE Hand = @Hand AND FingerType = @FingerType AND PositionOfFingerprint = @PositionOfFingerprint and BiomatricLogId = @BiomatricLogId" :
+                            "INSERT INTO BiomatricFingerprintMapping (BiomatricLogId, Hand, FingerType, PositionOfFingerprint, FingerprintImagePath, CreatedTime, UpdatedTime) VALUES (@BiomatricLogId, @Hand, @FingerType, @PositionOfFingerprint, @FingerprintImage, @CreatedTime, @UpdatedTime)";
+
+                        cmd.Parameters.AddWithValue("@BiomatricLogId", data.BiomatricLogId);
+                        cmd.Parameters.AddWithValue("@Hand", data.Hand);
+                        cmd.Parameters.AddWithValue("@FingerType", data.FingerType);
+                        cmd.Parameters.AddWithValue("@PositionOfFingerprint", data.PositionOfFingerprint);
+                        cmd.Parameters.AddWithValue("@FingerprintImagePath",  UploadImageBytes(data.FingerprintImage, data.BiomatricLogId, imagePath));
+                        cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
+                        cmd.Parameters.AddWithValue("@UpdatedTime", data.UpdatedTime);
+
+                        cmd.ExecuteNonQuery();
+                        con.Close();
+                        return  true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database Sync Error: " + ex.Message);
+                return false;
+            }
+        }
+
+        private bool CheckIfRecordExists(SqlConnection con, fingureprintModel data)
+        {
+            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM BiomatricFingerprintMapping WHERE Hand = @Hand AND FingerType = @FingerType AND PositionOfFingerprint = @PositionOfFingerprint AND BiomatricLogId = @BiomatricLogId", con))
+            {
+                cmd.Parameters.AddWithValue("@Hand", data.Hand);
+                cmd.Parameters.AddWithValue("@FingerType", data.FingerType);
+                cmd.Parameters.AddWithValue("@PositionOfFingerprint", data.PositionOfFingerprint);
+                cmd.Parameters.AddWithValue("@BiomatricLogId", data.BiomatricLogId);
+                int count = (int)cmd.ExecuteScalar();
+                return count > 0;
+            }
+        }
+
+        public async Task<bool> UploadImageToServer(byte[] imageBytes, string fileName, string biomatricLogId)
+        {
+            try
+            {
+                string base64Image = Convert.ToBase64String(imageBytes);
+
+                var payload = new
+                {
+                    biomatricLogId = biomatricLogId,
+                    fileName = fileName,
+                    imageBytes = imageBytes
+                };
+
+                using (HttpClient client = new HttpClient())
+                {
+                    string serverUrl = "http://your-server-url/Fingerprint/UploadFingerprintImage";
+                    var content = new StringContent(JsonConvert.SerializeObject(payload), Encoding.UTF8, "application/json");
+
+                    var response = await client.PostAsync(serverUrl, content);
+                    var result = await response.Content.ReadAsStringAsync();
+
+                    if (result.Contains("Success"))
+                        return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Image upload failed: " + ex.Message);
+            }
+
+            return false;
+        }
+
 
     }
 }

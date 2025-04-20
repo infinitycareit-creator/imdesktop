@@ -12,9 +12,14 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Net.Http.Headers;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
 
 namespace IMIDesktopApp
 {
@@ -746,6 +751,37 @@ namespace IMIDesktopApp
         //    startInfo.WindowStyle = ProcessWindowStyle.Hidden; // Start hidden
         //    System.Diagnostics.Process.Start(startInfo);
         //}
+
+        private async Task<string> UploadImageBytesAsync(byte[] imageBytes, string folderName, string fileName)
+        {
+            string baseUrl = "https://localhost:44309"; // replace with your MVC project's running URL
+            string requestUrl = $"{baseUrl}/FileUpload/UploadImage?folderName={Uri.EscapeDataString(folderName)}";
+
+            using (var client = new HttpClient())
+            using (var content = new MultipartFormDataContent())
+            {
+                var stream = new MemoryStream(imageBytes);
+                var fileContent = new StreamContent(stream);
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg");
+
+                content.Add(fileContent, "file", fileName);
+
+                var response = await client.PostAsync(requestUrl, content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var json = await response.Content.ReadAsStringAsync();
+                    dynamic result = Newtonsoft.Json.JsonConvert.DeserializeObject(json);
+                    return result.path;
+                }
+                else
+                {
+                    throw new Exception($"Upload failed: {response.StatusCode}");
+                }
+            }
+        }
+
+
         public void Process(DPFP.Sample Sample)
         {
             try
@@ -753,7 +789,9 @@ namespace IMIDesktopApp
                 Bitmap fingerprintBitmap = ConvertSampleToBitmap(Sample);
                 byte[] fingerprintBytes = ConvertBitmapToBytes(fingerprintBitmap);
                 fingureprintModel fingureprintModel = DrawPicture(fingerprintBitmap);
-                SaveFingerprintToDatabase(fingerprintBytes, fingureprintModel);
+                fingureprintModel.BiomatricLogId = biometricid;
+                SaveFingerprintOffline( fingerprintBytes, fingureprintModel );
+                //SaveFingerprintToDatabase(fingerprintBytes, fingureprintModel);
                 datastore();
                 MakeReport("Fingerprint image saved to the database.");
             }
@@ -774,10 +812,43 @@ namespace IMIDesktopApp
                 return stream.ToArray();
             }
         }
+        public void SaveFingerprintOffline(byte[] fingerprintImage, fingureprintModel model)
+        {
+            try
+            {
+                string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
+                Directory.CreateDirectory(folderPath);
+
+                string fileName = $"{model.BiomatricLogId}_{model.Hand}_{model.FingerType}_{model.PositionOfFingerprint}.json";
+                string filePath = Path.Combine(folderPath, fileName);
+
+                fingureprintModel data = new fingureprintModel
+                {
+                    BiomatricLogId = biometricid,
+                    Hand = model.Hand,
+                    FingerType = model.FingerType,
+                    PositionOfFingerprint = model.PositionOfFingerprint,
+                    FingerprintImage = fingerprintImage,
+                    CreatedTime = model.CreatedTime,
+                    UpdatedTime = DateTime.Now
+                };
+
+                string json = JsonConvert.SerializeObject(data);
+                File.WriteAllText(filePath, json);
+
+            //    MessageBox.Show("Data saved locally for sync later.", "Offline Save", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving offline: " + ex.Message);
+            }
+        }
+
         public void SaveFingerprintToDatabase(byte[] FingerprintImage, fingureprintModel fingureprintModel)
         {
             try
             {
+
                 string connectionString = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
@@ -793,12 +864,13 @@ namespace IMIDesktopApp
                         {
                             cmd.CommandText = "INSERT INTO BiomatricFingerprintMapping (BiomatricLogId, Hand, FingerType, PositionOfFingerprint, FingerprintImage, CreatedTime, UpdatedTime) VALUES (@BiomatricLogId, @Hand, @FingerType, @PositionOfFingerprint, @FingerprintImage, @CreatedTime, @UpdatedTime)";
                         }
+                        string imagePath =  Convert.ToString(fingureprintModel.Hand +"-" + fingureprintModel.FingerType + "-" + fingureprintModel.PositionOfFingerprint + ".jpg");
                         //string biometricid = fingureprintModel.BiomatricLogId;
                         cmd.Parameters.AddWithValue("@BiomatricLogId", biometricid);
                         cmd.Parameters.AddWithValue("@Hand", fingureprintModel.Hand);
                         cmd.Parameters.AddWithValue("@FingerType", fingureprintModel.FingerType);
                         cmd.Parameters.AddWithValue("@PositionOfFingerprint", fingureprintModel.PositionOfFingerprint);
-                        cmd.Parameters.AddWithValue("@FingerprintImage", FingerprintImage);
+                        cmd.Parameters.AddWithValue("@FingerprintImage", UploadImageBytesAsync(FingerprintImage, Session.BiometricID,imagePath ));
                         cmd.Parameters.AddWithValue("@CreatedTime", fingureprintModel.CreatedTime);
                         cmd.Parameters.AddWithValue("@UpdatedTime", fingureprintModel.CreatedTime);
                         cmd.ExecuteNonQuery();
