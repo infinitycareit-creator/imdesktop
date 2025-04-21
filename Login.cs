@@ -17,6 +17,7 @@ namespace IMIDesktopApp
 {
     public partial class Login : Form
     {
+        int progressValue = 0;
         public Login()
         {
             InitializeComponent();
@@ -61,10 +62,28 @@ namespace IMIDesktopApp
             }
         }
 
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            if (progressValue < 100)
+            {
+                progressValue += 5; // Increase slowly (adjust if needed)
+                progressBar1.Value = progressValue;
+            }
+            else
+            {
+                timer1.Stop();
+                MessageBox.Show("Sync Completed!", "Done", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                progressBar1.Visible = false;
+            }
+        }
 
         private void syncData_Click(object sender, EventArgs e)
         {
 
+            progressBar1.Value = 0;
+            progressBar1.Visible = true;
+            progressValue = 0;
+            timer1.Start(); // Start progress animation
             string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
             if (!Directory.Exists(folderPath))
             {
@@ -89,6 +108,7 @@ namespace IMIDesktopApp
                     MessageBox.Show("Error syncing file: " + file + "\n" + ex.Message);
                 }
             }
+            progressBar1.Visible = false;
             MessageBox.Show("Sync completed.");
         }
 
@@ -204,6 +224,6 @@ namespace IMIDesktopApp
             return false;
         }
 
-
+     
     }
 }

@@ -28,11 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.lblStatus = new System.Windows.Forms.Label();
             this.btnsubmit = new System.Windows.Forms.Button();
             this.txtBiometricid = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.syncData = new System.Windows.Forms.Button();
+            this.progressBar1 = new System.Windows.Forms.ProgressBar();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.SuspendLayout();
             // 
             // lblStatus
@@ -89,11 +92,21 @@
             this.syncData.UseVisualStyleBackColor = false;
             this.syncData.Click += new System.EventHandler(this.syncData_Click);
             // 
+            // progressBar1
+            // 
+            this.progressBar1.Location = new System.Drawing.Point(203, 299);
+            this.progressBar1.Name = "progressBar1";
+            this.progressBar1.Size = new System.Drawing.Size(401, 23);
+            this.progressBar1.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.progressBar1.TabIndex = 9;
+            this.progressBar1.Visible = false;
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.syncData);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.btnsubmit);
@@ -113,5 +126,7 @@
         private System.Windows.Forms.TextBox txtBiometricid;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button syncData;
+        private System.Windows.Forms.ProgressBar progressBar1;
+        private System.Windows.Forms.Timer timer1;
     }
 }
