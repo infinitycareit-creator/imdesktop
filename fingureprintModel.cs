@@ -20,4 +20,20 @@ namespace IMIDesktopApp
         public Nullable<System.DateTime> UpdatedTime { get; set; }
         public Nullable<System.DateTime> DeletedTime { get; set; }
     }
+
+
+    public class UserModel
+    {
+        public string BiomatricLogId { get; set; }
+        public int Id { get; set; }
+        public string fname { get; set; }
+        public string mname { get; set; }
+        public string lname { get; set; }
+        public string mobile { get; set; }
+        //public string FingerprintImage { get; set; }
+        public byte[] UserImage { get; set; }
+        public string gender { get; set; }
+        public System.DateTime CreatedTime { get; set; }
+        public Nullable<System.DateTime> dob { get; set; }
+    }
 }
