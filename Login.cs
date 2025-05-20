@@ -85,10 +85,34 @@ namespace IMIDesktopApp
             progressValue = 0;
             timer1.Start(); // Start progress animation
             string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
+            string userfolderPath = Path.Combine(Application.StartupPath, "OfflineUserData");
+            if (!Directory.Exists(userfolderPath))
+            {
+                MessageBox.Show("No offline data to sync.");
+               // return;
+            }
             if (!Directory.Exists(folderPath))
             {
                 MessageBox.Show("No offline data to sync.");
-                return;
+               // return;
+            }
+
+            foreach (string userfile in Directory.GetFiles(userfolderPath, "*.json"))
+            {
+                try
+                {
+                    string json = File.ReadAllText(userfile);
+                    var data = JsonConvert.DeserializeObject<UserModel>(json);
+                    if (data != null)
+                    {
+                        bool sucess = SaveUserDateToDatabase(data); // sync to DB
+                        if (sucess) File.Delete(userfile); // remove file after sync
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error syncing file: " + userfile + "\n" + ex.Message);
+                }
             }
 
             foreach (string file in Directory.GetFiles(folderPath, "*.json"))
@@ -178,6 +202,50 @@ namespace IMIDesktopApp
             }
         }
 
+
+        public bool SaveUserDateToDatabase(UserModel data)
+        {
+            try
+            {
+                string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                using (SqlConnection con = new SqlConnection(connStr))
+                {
+                    using (SqlCommand cmd = con.CreateCommand())
+                    {
+                        con.Open();
+
+                        string imagePath = Convert.ToString(data.BiomatricLogId + ".jpg");
+                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName, MobileNo, Gender, City,DOB,CreatedTime) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName, @MobileNo, @Gender, @City,@DOB, @CreatedTime)";
+
+                        cmd.Parameters.AddWithValue("@Biomatric", data.BiomatricLogId);
+                        cmd.Parameters.AddWithValue("@FristName", data.fname);
+                        cmd.Parameters.AddWithValue("@LastName", data.lname);
+                        cmd.Parameters.AddWithValue("@ParentsName", data.mname);
+                  //      cmd.Parameters.AddWithValue("@FingerprintImagePath", UploadImageBytes(data.UserImage, data.BiomatricLogId, imagePath));
+                        cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
+                        cmd.Parameters.AddWithValue("@MobileNo", data.mobile);
+                        cmd.Parameters.AddWithValue("@Gender", data.gender?.ToLower() == "m" ? 1 : 2);
+
+                        var cityValue = string.IsNullOrWhiteSpace(data.city) ? DBNull.Value : (object)data.city;
+                        cmd.Parameters.Add("@City", SqlDbType.VarChar).Value = cityValue;
+
+
+
+                        cmd.Parameters.AddWithValue("@DOB", data.dob);
+
+                        cmd.ExecuteNonQuery();
+                        con.Close();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database Sync Error: " + ex.Message);
+                return false;
+            }
+        }
+
         private bool CheckIfRecordExists(SqlConnection con, fingureprintModel data)
         {
             using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM BiomatricFingerprintMapping WHERE Hand = @Hand AND FingerType = @FingerType AND PositionOfFingerprint = @PositionOfFingerprint AND BiomatricLogId = @BiomatricLogId", con))
@@ -224,6 +292,11 @@ namespace IMIDesktopApp
             return false;
         }
 
-     
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+
+            Registration form1 = new Registration();
+            form1.Show();
+        }
     }
 }

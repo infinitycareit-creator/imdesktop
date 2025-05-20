@@ -20,6 +20,7 @@ namespace IMIDesktopApp
         private FilterInfoCollection videoDevices;
         private VideoCaptureDevice videoSource;
         private Bitmap currentFrame;
+        public byte[] UserImageBytes;
         public Registration()
         {
             InitializeComponent();
@@ -46,11 +47,20 @@ namespace IMIDesktopApp
             picCamera.Image = frame;
             currentFrame = frame;
         }
+        public byte[] ConvertBitmapToBytes(Bitmap bitmap)
+        {
+            using (MemoryStream stream = new MemoryStream())
+            {
+                bitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                return stream.ToArray();
+            }
+        }
 
         private void btnCapture_Click(object sender, EventArgs e)
         {
             if (currentFrame != null)
             {
+                UserImageBytes = ConvertBitmapToBytes(currentFrame);
                 picCamera.Image = (Bitmap)currentFrame.Clone();
                 MessageBox.Show("Image captured!");
             }
@@ -98,20 +108,23 @@ namespace IMIDesktopApp
         {
             try
             {
-                string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
+                string folderPath = Path.Combine(Application.StartupPath, "OfflineUserData");
                 Directory.CreateDirectory(folderPath);
                 string fileName = $"{txtFname.Text.ToString()}_{txtLname.Text.ToString()}_{txtMobile.Text.ToString()}.json";
                 string filePath = Path.Combine(folderPath, fileName);
 
+                Session.BiometricID = GenerateUniqueId(txtCity.Text.ToString(), txtFname.Text.ToString(), txtLname.Text.ToString());
                 UserModel data = new UserModel
                 {
-                    BiomatricLogId = biometricid,
+                    BiomatricLogId = Session.BiometricID,
                     fname = txtFname.Text.ToString(),
                     mname = txtMname.Text.ToString(),
                     lname = txtLname.Text.ToString(),
                     mobile = txtMobile.Text.ToString(),
                     gender = txtGender.Text.ToString(),
+                   // UserImage= 
                     CreatedTime = DateTime.Now,
+                    city = txtCity.Text.ToString(),
                     dob = Convert.ToDateTime( txtDob.Text.ToString())
 
                 };
@@ -119,6 +132,8 @@ namespace IMIDesktopApp
                 string json = JsonConvert.SerializeObject(data);
                 File.WriteAllText(filePath, json);
 
+                dashboard form1 = new dashboard(Session.BiometricID, 0);
+                form1.Show();
                 //    MessageBox.Show("Data saved locally for sync later.", "Offline Save", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -126,6 +141,24 @@ namespace IMIDesktopApp
                 MessageBox.Show("Error saving offline: " + ex.Message);
             }
 
+        }
+
+        public static string GenerateUniqueId(string City = "", string FirstName = "", string LastName = "")
+        {
+
+            string cityCode = City.Length >= 3 ? City.Substring(0, 3).ToUpper() : City.ToUpper();
+            string firstInitial = !string.IsNullOrEmpty(FirstName) ? FirstName.Substring(0, 1).ToUpper() : "";
+            string lastInitial = !string.IsNullOrEmpty(LastName) ? LastName.Substring(0, 1).ToUpper() : "";
+
+
+            string uniqueId;
+
+            string timePart = DateTime.Now.ToString("yyyyMMddHHmmssfff");
+
+                    uniqueId = $"IMI-{cityCode}-{firstInitial}{lastInitial}-{timePart}";
+
+
+            return uniqueId;
         }
     }
 }

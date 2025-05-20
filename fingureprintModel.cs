@@ -30,7 +30,8 @@ namespace IMIDesktopApp
         public string mname { get; set; }
         public string lname { get; set; }
         public string mobile { get; set; }
-        //public string FingerprintImage { get; set; }
+        public string city { get; set; }
+        public string UserImagePath { get; set; }
         public byte[] UserImage { get; set; }
         public string gender { get; set; }
         public System.DateTime CreatedTime { get; set; }

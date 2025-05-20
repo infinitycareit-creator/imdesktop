@@ -36,6 +36,7 @@
             this.syncData = new System.Windows.Forms.Button();
             this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.btnNew = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lblStatus
@@ -53,7 +54,7 @@
             this.btnsubmit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.btnsubmit.Location = new System.Drawing.Point(197, 242);
             this.btnsubmit.Name = "btnsubmit";
-            this.btnsubmit.Size = new System.Drawing.Size(214, 30);
+            this.btnsubmit.Size = new System.Drawing.Size(120, 30);
             this.btnsubmit.TabIndex = 6;
             this.btnsubmit.Text = "SUBMIT";
             this.btnsubmit.UseVisualStyleBackColor = false;
@@ -84,9 +85,9 @@
             // 
             this.syncData.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.syncData.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.syncData.Location = new System.Drawing.Point(417, 242);
+            this.syncData.Location = new System.Drawing.Point(338, 242);
             this.syncData.Name = "syncData";
-            this.syncData.Size = new System.Drawing.Size(187, 30);
+            this.syncData.Size = new System.Drawing.Size(138, 30);
             this.syncData.TabIndex = 8;
             this.syncData.Text = "Sync Data";
             this.syncData.UseVisualStyleBackColor = false;
@@ -94,18 +95,31 @@
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(203, 299);
+            this.progressBar1.Location = new System.Drawing.Point(203, 374);
             this.progressBar1.Name = "progressBar1";
             this.progressBar1.Size = new System.Drawing.Size(401, 23);
             this.progressBar1.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             this.progressBar1.TabIndex = 9;
             this.progressBar1.Visible = false;
             // 
+            // btnNew
+            // 
+            this.btnNew.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
+            this.btnNew.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.btnNew.Location = new System.Drawing.Point(492, 242);
+            this.btnNew.Name = "btnNew";
+            this.btnNew.Size = new System.Drawing.Size(112, 30);
+            this.btnNew.TabIndex = 10;
+            this.btnNew.Text = "New user";
+            this.btnNew.UseVisualStyleBackColor = false;
+            this.btnNew.Click += new System.EventHandler(this.btnNew_Click);
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnNew);
             this.Controls.Add(this.progressBar1);
             this.Controls.Add(this.syncData);
             this.Controls.Add(this.lblStatus);
@@ -128,5 +142,6 @@
         private System.Windows.Forms.Button syncData;
         private System.Windows.Forms.ProgressBar progressBar1;
         private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Button btnNew;
     }
 }

@@ -45,6 +45,8 @@
             this.btnCapture = new System.Windows.Forms.Button();
             this.btnSaveImage = new System.Windows.Forms.Button();
             this.SaveData = new System.Windows.Forms.Button();
+            this.txtCity = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picCamera)).BeginInit();
             this.SuspendLayout();
             // 
@@ -192,11 +194,29 @@
             this.SaveData.UseVisualStyleBackColor = true;
             this.SaveData.Click += new System.EventHandler(this.SaveData_Click);
             // 
+            // txtCity
+            // 
+            this.txtCity.Location = new System.Drawing.Point(76, 198);
+            this.txtCity.Name = "txtCity";
+            this.txtCity.Size = new System.Drawing.Size(150, 20);
+            this.txtCity.TabIndex = 18;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(13, 201);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(24, 13);
+            this.label7.TabIndex = 17;
+            this.label7.Text = "City";
+            // 
             // Registration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1219, 496);
+            this.Controls.Add(this.txtCity);
+            this.Controls.Add(this.label7);
             this.Controls.Add(this.SaveData);
             this.Controls.Add(this.btnSaveImage);
             this.Controls.Add(this.btnCapture);
@@ -241,5 +261,7 @@
         private System.Windows.Forms.Button btnCapture;
         private System.Windows.Forms.Button btnSaveImage;
         private System.Windows.Forms.Button SaveData;
+        private System.Windows.Forms.TextBox txtCity;
+        private System.Windows.Forms.Label label7;
     }
 }
