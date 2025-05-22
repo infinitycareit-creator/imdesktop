@@ -215,13 +215,13 @@ namespace IMIDesktopApp
                         con.Open();
 
                         string imagePath = Convert.ToString(data.BiomatricLogId + ".jpg");
-                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName, MobileNo, Gender, City,DOB,CreatedTime) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName, @MobileNo, @Gender, @City,@DOB, @CreatedTime)";
+                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName,ClientPhoto, MobileNo, Gender, DOB,CreatedTime) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName,@ClientPhoto, @MobileNo, @Gender, @DOB, @CreatedTime)";
 
                         cmd.Parameters.AddWithValue("@Biomatric", data.BiomatricLogId);
                         cmd.Parameters.AddWithValue("@FristName", data.fname);
                         cmd.Parameters.AddWithValue("@LastName", data.lname);
                         cmd.Parameters.AddWithValue("@ParentsName", data.mname);
-                  //      cmd.Parameters.AddWithValue("@FingerprintImagePath", UploadImageBytes(data.UserImage, data.BiomatricLogId, imagePath));
+                        cmd.Parameters.AddWithValue("@ClientPhoto", UploadImageBytes(data.UserImage, data.BiomatricLogId, imagePath));
                         cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
                         cmd.Parameters.AddWithValue("@MobileNo", data.mobile);
                         cmd.Parameters.AddWithValue("@Gender", data.gender?.ToLower() == "m" ? 1 : 2);

@@ -122,7 +122,7 @@ namespace IMIDesktopApp
                     lname = txtLname.Text.ToString(),
                     mobile = txtMobile.Text.ToString(),
                     gender = txtGender.Text.ToString(),
-                   // UserImage= 
+                    UserImage= UserImageBytes,
                     CreatedTime = DateTime.Now,
                     city = txtCity.Text.ToString(),
                     dob = Convert.ToDateTime( txtDob.Text.ToString())

@@ -752,7 +752,7 @@ namespace IMIDesktopApp
         //    System.Diagnostics.Process.Start(startInfo);
         //}
 
-        private async Task<string> UploadImageBytesAsync(byte[] imageBytes, string folderName, string fileName)
+        private static async Task<string> UploadImageBytesAsync(byte[] imageBytes, string folderName, string fileName)
         {
             string baseUrl = "https://localhost:44309"; // replace with your MVC project's running URL
             string requestUrl = $"{baseUrl}/FileUpload/UploadImage?folderName={Uri.EscapeDataString(folderName)}";
