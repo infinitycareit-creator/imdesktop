@@ -164,8 +164,47 @@ namespace IMIDesktopApp
                 }
             }
         }
+        private string UploadUserImageBytes(byte[] imageBytes, string folderName, string fileName)
+        {
+            string baseUrl = "https://app.imiinfinitycare.com"; // Make sure this is correct
+            string requestUrl = $"{baseUrl}/clientPhoto"; // Must match your server endpoint
 
-        public  bool SaveFingerprintToDatabase(fingureprintModel data)
+            using (var client = new HttpClient())
+            using (var content = new MultipartFormDataContent())
+            using (var stream = new MemoryStream(imageBytes))
+            {
+                var fileContent = new StreamContent(stream);
+                fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg");
+
+                content.Add(fileContent, "file", fileName);
+                content.Add(new StringContent(folderName), "folderName"); // Only if server expects it
+
+                try
+                {
+                    HttpResponseMessage response = client.PostAsync(requestUrl, content).Result;
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        string json = response.Content.ReadAsStringAsync().Result;
+                        dynamic result = Newtonsoft.Json.JsonConvert.DeserializeObject(json);
+                        return result?.path ?? throw new Exception("Path not found in response.");
+                    }
+                    else
+                    {
+                        string responseBody = response.Content.ReadAsStringAsync().Result;
+                        throw new Exception($"Upload failed: {(int)response.StatusCode} {response.ReasonPhrase}. Body: {responseBody}");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error during image upload: " + ex.Message, ex);
+                }
+            }
+        }
+
+
+
+        public bool SaveFingerprintToDatabase(fingureprintModel data)
         {
             try
             {
@@ -224,7 +263,7 @@ namespace IMIDesktopApp
                         cmd.Parameters.AddWithValue("@ClientPhoto", UploadImageBytes(data.UserImage, data.BiomatricLogId, imagePath));
                         cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
                         cmd.Parameters.AddWithValue("@MobileNo", data.mobile);
-                        cmd.Parameters.AddWithValue("@Gender", data.gender?.ToLower() == "m" ? 1 : 2);
+                        cmd.Parameters.AddWithValue("@Gender", data.gender);
 
                         var cityValue = string.IsNullOrWhiteSpace(data.city) ? DBNull.Value : (object)data.city;
                         cmd.Parameters.Add("@City", SqlDbType.VarChar).Value = cityValue;

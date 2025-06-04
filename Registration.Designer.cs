@@ -34,9 +34,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtLname = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txtDob = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtGender = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.txtMobile = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -47,6 +45,8 @@
             this.SaveData = new System.Windows.Forms.Button();
             this.txtCity = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.monthCalendar1 = new System.Windows.Forms.MonthCalendar();
             ((System.ComponentModel.ISupportInitialize)(this.picCamera)).BeginInit();
             this.SuspendLayout();
             // 
@@ -98,13 +98,6 @@
             this.label3.TabIndex = 4;
             this.label3.Text = "Last Name";
             // 
-            // txtDob
-            // 
-            this.txtDob.Location = new System.Drawing.Point(531, 150);
-            this.txtDob.Name = "txtDob";
-            this.txtDob.Size = new System.Drawing.Size(150, 20);
-            this.txtDob.TabIndex = 11;
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -113,13 +106,6 @@
             this.label4.Size = new System.Drawing.Size(30, 13);
             this.label4.TabIndex = 10;
             this.label4.Text = "DOB";
-            // 
-            // txtGender
-            // 
-            this.txtGender.Location = new System.Drawing.Point(297, 150);
-            this.txtGender.Name = "txtGender";
-            this.txtGender.Size = new System.Drawing.Size(150, 20);
-            this.txtGender.TabIndex = 9;
             // 
             // label5
             // 
@@ -210,11 +196,29 @@
             this.label7.TabIndex = 17;
             this.label7.Text = "City";
             // 
+            // comboBox1
+            // 
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(297, 153);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(150, 21);
+            this.comboBox1.TabIndex = 19;
+            // 
+            // monthCalendar1
+            // 
+            this.monthCalendar1.Location = new System.Drawing.Point(476, 175);
+            this.monthCalendar1.MaxSelectionCount = 1;
+            this.monthCalendar1.Name = "monthCalendar1";
+            this.monthCalendar1.TabIndex = 20;
+            this.monthCalendar1.DateChanged += new System.Windows.Forms.DateRangeEventHandler(this.monthCalendar1_DateChanged);
+            // 
             // Registration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1219, 496);
+            this.Controls.Add(this.monthCalendar1);
+            this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.txtCity);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.SaveData);
@@ -222,9 +226,7 @@
             this.Controls.Add(this.btnCapture);
             this.Controls.Add(this.btnStartCamera);
             this.Controls.Add(this.picCamera);
-            this.Controls.Add(this.txtDob);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.txtGender);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.txtMobile);
             this.Controls.Add(this.label6);
@@ -250,9 +252,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtLname;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtDob;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtGender;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtMobile;
         private System.Windows.Forms.Label label6;
@@ -263,5 +263,7 @@
         private System.Windows.Forms.Button SaveData;
         private System.Windows.Forms.TextBox txtCity;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.MonthCalendar monthCalendar1;
     }
 }

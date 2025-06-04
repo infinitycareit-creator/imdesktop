@@ -21,11 +21,34 @@ namespace IMIDesktopApp
         private VideoCaptureDevice videoSource;
         private Bitmap currentFrame;
         public byte[] UserImageBytes;
+
+        //private MonthCalendar monthCalendar;
+
+        //private void InitializeCalendar()
+        //{
+        //    monthCalendar1 = new MonthCalendar();
+        //    monthCalendar1.Name = "monthCalendar1";
+        //    monthCalendar1.MaxSelectionCount = 1;
+        //    monthCalendar1.Visible = false;
+        //    monthCalendar1.DateChanged += monthCalendar1_DateChanged;
+        //    monthCalendar1.Location = new Point(300, 200); // Adjust as needed
+        //    this.Controls.Add(monthCalendar1);
+        //}
+
         public Registration()
         {
             InitializeComponent();
             picCamera.SizeMode = PictureBoxSizeMode.Zoom;
-        }
+
+            // Add gender options to the ComboBox
+            comboBox1.Items.Clear();
+            comboBox1.Items.Add("Male");
+            comboBox1.Items.Add("Female");
+            comboBox1.Items.Add("Other");
+            comboBox1.SelectedIndex = 0; // Optional: default to Male
+
+            //InitializeCalendar();
+        } 
 
         private void btnStartCamera_Click(object sender, EventArgs e)
         {
@@ -112,6 +135,17 @@ namespace IMIDesktopApp
                 Directory.CreateDirectory(folderPath);
                 string fileName = $"{txtFname.Text.ToString()}_{txtLname.Text.ToString()}_{txtMobile.Text.ToString()}.json";
                 string filePath = Path.Combine(folderPath, fileName);
+                int usergender;
+                if (comboBox1.SelectedItem?.ToString() == "Male")
+                {
+                    usergender = 1;
+                }
+                else
+                {
+                    usergender = 2;
+                }
+            
+
 
                 Session.BiometricID = GenerateUniqueId(txtCity.Text.ToString(), txtFname.Text.ToString(), txtLname.Text.ToString());
                 UserModel data = new UserModel
@@ -121,13 +155,16 @@ namespace IMIDesktopApp
                     mname = txtMname.Text.ToString(),
                     lname = txtLname.Text.ToString(),
                     mobile = txtMobile.Text.ToString(),
-                    gender = txtGender.Text.ToString(),
-                    UserImage= UserImageBytes,
+                    //gender = txtGender.Text.ToString(),
+                    gender = usergender.ToString(),
+                    UserImage = UserImageBytes,
                     CreatedTime = DateTime.Now,
                     city = txtCity.Text.ToString(),
-                    dob = Convert.ToDateTime( txtDob.Text.ToString())
-
+                    //dob = Convert.ToDateTime(txtDob.Text.ToString())
+                    dob = monthCalendar1.SelectionStart
                 };
+            
+            
 
                 string json = JsonConvert.SerializeObject(data);
                 File.WriteAllText(filePath, json);
@@ -142,6 +179,7 @@ namespace IMIDesktopApp
             }
 
         }
+
 
         public static string GenerateUniqueId(string City = "", string FirstName = "", string LastName = "")
         {
@@ -159,6 +197,11 @@ namespace IMIDesktopApp
 
 
             return uniqueId;
+        }
+
+        private void monthCalendar1_DateChanged(object sender, DateRangeEventArgs e)
+        {
+           // monthCalendar1.Visible = false;
         }
     }
 }
