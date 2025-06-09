@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using MySql.Data.MySqlClient;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -106,6 +107,7 @@ namespace IMIDesktopApp
                     if (data != null)
                     {
                         bool sucess = SaveUserDateToDatabase(data); // sync to DB
+                        AddUserProfile(data);
                         if (sucess) File.Delete(userfile); // remove file after sync
                     }
                 }
@@ -243,6 +245,142 @@ namespace IMIDesktopApp
 
 
         public bool SaveUserDateToDatabase(UserModel data)
+        {
+            try
+            {
+                string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                using (SqlConnection con = new SqlConnection(connStr))
+                {
+                    using (SqlCommand cmd = con.CreateCommand())
+                    {
+                        con.Open();
+
+                        string imagePath = Convert.ToString(data.BiomatricLogId + ".jpg");
+                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName,ClientPhoto, MobileNo, Gender, DOB,CreatedTime) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName,@ClientPhoto, @MobileNo, @Gender, @DOB, @CreatedTime)";
+
+                        cmd.Parameters.AddWithValue("@Biomatric", data.BiomatricLogId);
+                        cmd.Parameters.AddWithValue("@FristName", data.fname);
+                        cmd.Parameters.AddWithValue("@LastName", data.lname);
+                        cmd.Parameters.AddWithValue("@ParentsName", data.mname);
+                        cmd.Parameters.AddWithValue("@ClientPhoto", UploadImageBytes(data.UserImage, data.BiomatricLogId, imagePath));
+                        cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
+                        cmd.Parameters.AddWithValue("@MobileNo", data.mobile);
+                        cmd.Parameters.AddWithValue("@Gender", data.gender);
+
+                        var cityValue = string.IsNullOrWhiteSpace(data.city) ? DBNull.Value : (object)data.city;
+                        cmd.Parameters.Add("@City", SqlDbType.VarChar).Value = cityValue;
+
+
+
+                        cmd.Parameters.AddWithValue("@DOB", data.dob);
+
+                        cmd.ExecuteNonQuery();
+                        con.Close();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database Sync Error: " + ex.Message);
+                return false;
+            }
+        }
+
+
+        // 🔹 Add New testinfo
+        public bool AddUserProfile(UserModel data)
+        {
+            using (MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["MySqlConnection"].ConnectionString))
+            {
+                conn.Open();
+                MySqlCommand cmd = new MySqlCommand(@"INSERT INTO `inmuin`.`userprofile`
+(
+    `UserProfileID`, `PID`, `FirstName`, `LastName`, `ParentName`, `ethnicity`, 
+    `ugroup`, `Sex`, `Blood`, `Birthday`, `HTel`, `CellPhone`, `Email`, 
+    `reference`, `city`, `zipcode`, `state`, `Addr`, `Photo`, `TestUnit`, 
+    `HandinessLeft`, `HandinessRight`, `Language`, `Userid`, `id`, `UniqID`, 
+    `CreateDate`, `EditDate`
+)
+VALUES
+(
+    @UserProfileID, @PID, @FirstName, @LastName, @ParentName, @ethnicity, 
+    @ugroup, @Sex, @Blood, @Birthday, @HTel, @CellPhone, @Email, 
+    @reference, @city, @zipcode, @state, @Addr, @Photo, @TestUnit, 
+    @HandinessLeft, @HandinessRight, @Language, @Userid, @id, @UniqID, 
+    @CreateDate, @EditDate
+)", conn);
+
+                // Set parameters
+                cmd.Parameters.AddWithValue("@UserProfileID", Guid.NewGuid());
+                cmd.Parameters.AddWithValue("@PID", data.BiomatricLogId);
+                cmd.Parameters.AddWithValue("@FirstName", data.fname);
+                cmd.Parameters.AddWithValue("@LastName", data.lname);
+                cmd.Parameters.AddWithValue("@ParentName", data.mname);
+                cmd.Parameters.AddWithValue("@ethnicity", "");
+                cmd.Parameters.AddWithValue("@ugroup", ""); // need to discusss
+                cmd.Parameters.AddWithValue("@Sex", data.gender);
+                cmd.Parameters.AddWithValue("@Blood", "");
+                cmd.Parameters.AddWithValue("@Birthday", data.dob);
+                cmd.Parameters.AddWithValue("@HTel", data.mobile);
+                cmd.Parameters.AddWithValue("@CellPhone", data.mobile);
+                cmd.Parameters.AddWithValue("@Email", "");
+                cmd.Parameters.AddWithValue("@reference", "");
+                cmd.Parameters.AddWithValue("@city", data.city);
+                cmd.Parameters.AddWithValue("@zipcode", "");
+                cmd.Parameters.AddWithValue("@state", "");
+                cmd.Parameters.AddWithValue("@Addr", "");
+                cmd.Parameters.AddWithValue("@Photo", "");
+                cmd.Parameters.AddWithValue("@TestUnit", "");
+                cmd.Parameters.AddWithValue("@HandinessLeft", "");
+                cmd.Parameters.AddWithValue("@HandinessRight", "");
+                cmd.Parameters.AddWithValue("@Language", "");
+                cmd.Parameters.AddWithValue("@Userid", "IMI");
+                cmd.Parameters.AddWithValue("@id", "");
+                cmd.Parameters.AddWithValue("@UniqID", "111111");
+                cmd.Parameters.AddWithValue("@CreateDate", data.CreatedTime);
+                cmd.Parameters.AddWithValue("@EditDate", data.CreatedTime);
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+        public bool SaveFingerprintToMySqlDatabase(fingureprintModel data)
+        {
+            try
+            {
+                string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                using (SqlConnection con = new SqlConnection(connStr))
+                {
+                    using (SqlCommand cmd = con.CreateCommand())
+                    {
+                        con.Open();
+
+                        string imagePath = Convert.ToString(data.Hand + "-" + data.FingerType + "-" + data.PositionOfFingerprint + ".jpg");
+                        cmd.CommandText = CheckIfRecordExists(con, data) ?
+                            "UPDATE BiomatricFingerprintMapping SET FingerprintImagePath = @FingerprintImagePath, UpdatedTime = @UpdatedTime WHERE Hand = @Hand AND FingerType = @FingerType AND PositionOfFingerprint = @PositionOfFingerprint and BiomatricLogId = @BiomatricLogId" :
+                            "INSERT INTO BiomatricFingerprintMapping (BiomatricLogId, Hand, FingerType, PositionOfFingerprint, FingerprintImagePath, CreatedTime, UpdatedTime) VALUES (@BiomatricLogId, @Hand, @FingerType, @PositionOfFingerprint, @FingerprintImagePath, @CreatedTime, @UpdatedTime)";
+
+                        cmd.Parameters.AddWithValue("@BiomatricLogId", data.BiomatricLogId);
+                        cmd.Parameters.AddWithValue("@Hand", data.Hand);
+                        cmd.Parameters.AddWithValue("@FingerType", data.FingerType);
+                        cmd.Parameters.AddWithValue("@PositionOfFingerprint", data.PositionOfFingerprint);
+                        cmd.Parameters.AddWithValue("@FingerprintImagePath", UploadImageBytes(data.FingerprintImage, data.BiomatricLogId, imagePath));
+                        cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
+                        cmd.Parameters.AddWithValue("@UpdatedTime", data.UpdatedTime);
+
+                        cmd.ExecuteNonQuery();
+                        con.Close();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database Sync Error: " + ex.Message);
+                return false;
+            }
+        }
+        public bool SaveUserDateToMySqlDatabase(UserModel data)
         {
             try
             {
