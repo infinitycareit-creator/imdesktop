@@ -32,6 +32,7 @@ namespace IMIDesktopApp
         int largeimagewidth = 312;
         int largeImageHeight = 73;
         int largeImagewidth = 100;
+        private bool isRestarting = false;
 
 
         public dashboard(string Biometricid, int lineCount)
@@ -57,20 +58,61 @@ namespace IMIDesktopApp
         // Event handler for the FormClosing event
         private void dashboard_FormClosing(object sender, FormClosingEventArgs e)
         {
+
+            if (isRestarting)
+            {
+                // Prevent the dialog and double-execution during restart
+                return;
+            }
             // Add any actions you want to perform before the form closes
             // For example, you can display a confirmation dialog or clean up resources
 
             DialogResult result = MessageBox.Show("Are you sure you want to close?", "Confirm Close", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+
+
+            //if (result == DialogResult.No)
+            //{
+            //    e.Cancel = true;
+            //    return;
+            //}
+
+            // Mark that restart is in progress
+            isRestarting = true;
+
+            // Clear session and restart app
+            Session.Clear();
+
+            // Restart the app cleanly
+            System.Diagnostics.Process.Start(Application.ExecutablePath);
+            //  Application.Restart();
+            Environment.Exit(0);  // Hard exit current process
+
 
             // If the user clicks 'No', cancel the form closing
             if (result == DialogResult.No)
             {
                 e.Cancel = true;
             }
-            else
-            {
 
-                Session.Clear();
+            else
+            {// Find and close any open instance of Login form
+             //   e.Cancel = true;
+             //   this.Close();
+                foreach (Form form in Application.OpenForms)
+                {
+                    if (form is Login)
+                    {
+                        form.Invoke((MethodInvoker)(() => form.Close()));
+                        break;
+                    }
+                }
+                Session.Clear(); // Clean up if needed
+                Application.Restart(); // Relaunch the app from Program.cs
+                Application.Exit();
+
+                // Close current form (e.g., dashboard)
+
                 //    Application.Exit();  // Ensures all forms and session data are cleared
                 // Perform any necessary cleanup or actions here before the form closes
                 // For example, saving data or releasing resources
