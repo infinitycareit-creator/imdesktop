@@ -293,7 +293,7 @@ namespace IMIDesktopApp
         {
 
 
-            using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SqlServerConnection"].ConnectionString))
+            using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["MsSqlConnection"].ConnectionString))
             {
                 conn.Open();
                 SqlCommand cmd = new SqlCommand(@"
