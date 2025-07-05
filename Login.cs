@@ -291,42 +291,45 @@ namespace IMIDesktopApp
         // 🔹 Add New testinfo
         public bool AddUserProfile(UserModel data)
         {
-            using (MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["MySqlConnection"].ConnectionString))
+
+
+            using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["SqlServerConnection"].ConnectionString))
             {
                 conn.Open();
-                MySqlCommand cmd = new MySqlCommand(@"INSERT INTO `inmuin`.`userprofile`
-(
-    `UserProfileID`, `PID`, `FirstName`, `LastName`, `ParentName`, `ethnicity`, 
-    `ugroup`, `Sex`, `Blood`, `Birthday`, `HTel`, `CellPhone`, `Email`, 
-    `reference`, `city`, `zipcode`, `state`, `Addr`, `Photo`, `TestUnit`, 
-    `HandinessLeft`, `HandinessRight`, `Language`, `Userid`, `id`, `UniqID`, 
-    `CreateDate`, `EditDate`
-)
-VALUES
-(
-    @UserProfileID, @PID, @FirstName, @LastName, @ParentName, @ethnicity, 
-    @ugroup, @Sex, @Blood, @Birthday, @HTel, @CellPhone, @Email, 
-    @reference, @city, @zipcode, @state, @Addr, @Photo, @TestUnit, 
-    @HandinessLeft, @HandinessRight, @Language, @Userid, @id, @UniqID, 
-    @CreateDate, @EditDate
-)", conn);
+                SqlCommand cmd = new SqlCommand(@"
+            INSERT INTO [userprofile]
+            (
+                [UserProfileID], [PID], [FirstName], [LastName], [ParentName], [ethnicity], 
+                [ugroup], [Sex], [Blood], [Birthday], [HTel], [CellPhone], [Email], 
+                [reference], [city], [zipcode], [state], [Addr], [Photo], [TestUnit], 
+                [HandinessLeft], [HandinessRight], [Language], [Userid], [id], [UniqID], 
+                [CreateDate], [EditDate]
+            )
+            VALUES
+            (
+                @UserProfileID, @PID, @FirstName, @LastName, @ParentName, @ethnicity, 
+                @ugroup, @Sex, @Blood, @Birthday, @HTel, @CellPhone, @Email, 
+                @reference, @city, @zipcode, @state, @Addr, @Photo, @TestUnit, 
+                @HandinessLeft, @HandinessRight, @Language, @Userid, @id, @UniqID, 
+                @CreateDate, @EditDate
+            )", conn);
 
                 // Set parameters
                 cmd.Parameters.AddWithValue("@UserProfileID", Guid.NewGuid());
-                cmd.Parameters.AddWithValue("@PID", data.BiomatricLogId);
-                cmd.Parameters.AddWithValue("@FirstName", data.fname);
-                cmd.Parameters.AddWithValue("@LastName", data.lname);
-                cmd.Parameters.AddWithValue("@ParentName", data.mname);
+                cmd.Parameters.AddWithValue("@PID", data.BiomatricLogId ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@FirstName", data.fname ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@LastName", data.lname ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@ParentName", data.mname ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@ethnicity", "");
-                cmd.Parameters.AddWithValue("@ugroup", ""); // need to discusss
-                cmd.Parameters.AddWithValue("@Sex", data.gender);
+                cmd.Parameters.AddWithValue("@ugroup", "");
+                cmd.Parameters.AddWithValue("@Sex", data.gender ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@Blood", "");
-                cmd.Parameters.AddWithValue("@Birthday", data.dob);
-                cmd.Parameters.AddWithValue("@HTel", data.mobile);
-                cmd.Parameters.AddWithValue("@CellPhone", data.mobile);
+                cmd.Parameters.AddWithValue("@Birthday", data.dob == default ? (object)DBNull.Value : data.dob);
+                cmd.Parameters.AddWithValue("@HTel", data.mobile ?? (object)DBNull.Value);
+                cmd.Parameters.AddWithValue("@CellPhone", data.mobile ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@Email", "");
                 cmd.Parameters.AddWithValue("@reference", "");
-                cmd.Parameters.AddWithValue("@city", data.city);
+                cmd.Parameters.AddWithValue("@city", data.city ?? (object)DBNull.Value);
                 cmd.Parameters.AddWithValue("@zipcode", "");
                 cmd.Parameters.AddWithValue("@state", "");
                 cmd.Parameters.AddWithValue("@Addr", "");
@@ -338,11 +341,64 @@ VALUES
                 cmd.Parameters.AddWithValue("@Userid", "IMI");
                 cmd.Parameters.AddWithValue("@id", "");
                 cmd.Parameters.AddWithValue("@UniqID", "111111");
-                cmd.Parameters.AddWithValue("@CreateDate", data.CreatedTime);
-                cmd.Parameters.AddWithValue("@EditDate", data.CreatedTime);
+                cmd.Parameters.AddWithValue("@CreateDate", data.CreatedTime == default ? DateTime.Now : data.CreatedTime);
+                cmd.Parameters.AddWithValue("@EditDate", data.CreatedTime == default ? DateTime.Now : data.CreatedTime);
 
                 return cmd.ExecuteNonQuery() > 0;
             }
+
+            //            using (MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["MySqlConnection"].ConnectionString))
+            //            {
+            //                conn.Open();
+            //                MySqlCommand cmd = new MySqlCommand(@"INSERT INTO `inmuin`.`userprofile`
+            //(
+            //    `UserProfileID`, `PID`, `FirstName`, `LastName`, `ParentName`, `ethnicity`, 
+            //    `ugroup`, `Sex`, `Blood`, `Birthday`, `HTel`, `CellPhone`, `Email`, 
+            //    `reference`, `city`, `zipcode`, `state`, `Addr`, `Photo`, `TestUnit`, 
+            //    `HandinessLeft`, `HandinessRight`, `Language`, `Userid`, `id`, `UniqID`, 
+            //    `CreateDate`, `EditDate`
+            //)
+            //VALUES
+            //(
+            //    @UserProfileID, @PID, @FirstName, @LastName, @ParentName, @ethnicity, 
+            //    @ugroup, @Sex, @Blood, @Birthday, @HTel, @CellPhone, @Email, 
+            //    @reference, @city, @zipcode, @state, @Addr, @Photo, @TestUnit, 
+            //    @HandinessLeft, @HandinessRight, @Language, @Userid, @id, @UniqID, 
+            //    @CreateDate, @EditDate
+            //)", conn);
+
+            //                // Set parameters
+            //                cmd.Parameters.AddWithValue("@UserProfileID", Guid.NewGuid());
+            //                cmd.Parameters.AddWithValue("@PID", data.BiomatricLogId);
+            //                cmd.Parameters.AddWithValue("@FirstName", data.fname);
+            //                cmd.Parameters.AddWithValue("@LastName", data.lname);
+            //                cmd.Parameters.AddWithValue("@ParentName", data.mname);
+            //                cmd.Parameters.AddWithValue("@ethnicity", "");
+            //                cmd.Parameters.AddWithValue("@ugroup", ""); // need to discusss
+            //                cmd.Parameters.AddWithValue("@Sex", data.gender);
+            //                cmd.Parameters.AddWithValue("@Blood", "");
+            //                cmd.Parameters.AddWithValue("@Birthday", data.dob);
+            //                cmd.Parameters.AddWithValue("@HTel", data.mobile);
+            //                cmd.Parameters.AddWithValue("@CellPhone", data.mobile);
+            //                cmd.Parameters.AddWithValue("@Email", "");
+            //                cmd.Parameters.AddWithValue("@reference", "");
+            //                cmd.Parameters.AddWithValue("@city", data.city);
+            //                cmd.Parameters.AddWithValue("@zipcode", "");
+            //                cmd.Parameters.AddWithValue("@state", "");
+            //                cmd.Parameters.AddWithValue("@Addr", "");
+            //                cmd.Parameters.AddWithValue("@Photo", "");
+            //                cmd.Parameters.AddWithValue("@TestUnit", "");
+            //                cmd.Parameters.AddWithValue("@HandinessLeft", "");
+            //                cmd.Parameters.AddWithValue("@HandinessRight", "");
+            //                cmd.Parameters.AddWithValue("@Language", "");
+            //                cmd.Parameters.AddWithValue("@Userid", "IMI");
+            //                cmd.Parameters.AddWithValue("@id", "");
+            //                cmd.Parameters.AddWithValue("@UniqID", "111111");
+            //                cmd.Parameters.AddWithValue("@CreateDate", data.CreatedTime);
+            //                cmd.Parameters.AddWithValue("@EditDate", data.CreatedTime);
+
+            //                return cmd.ExecuteNonQuery() > 0;
+            //            }
         }
         public bool SaveFingerprintToMySqlDatabase(fingureprintModel data)
         {
