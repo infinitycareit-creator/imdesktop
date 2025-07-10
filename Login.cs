@@ -140,7 +140,7 @@ namespace IMIDesktopApp
 
         private string UploadImageBytes(byte[] imageBytes, string folderName, string fileName)
         {
-            string baseUrl = "https://app.imiinfinitycare.com"; // replace with your MVC project's running URL
+            string baseUrl = "https://live.imiinfinitycare.com"; // replace with your MVC project's running URL
             string requestUrl = $"{baseUrl}/FileUpload/UploadImage?folderName={Uri.EscapeDataString(folderName)}";
 
             using (var client = new HttpClient())
@@ -256,7 +256,7 @@ namespace IMIDesktopApp
                         con.Open();
 
                         string imagePath = Convert.ToString(data.BiomatricLogId + ".jpg");
-                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName,ClientPhoto, MobileNo, Gender, DOB,CreatedTime) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName,@ClientPhoto, @MobileNo, @Gender, @DOB, @CreatedTime)";
+                        cmd.CommandText = "INSERT INTO ClientInformation (Biomatric, FristName, LastName, ParentsName,ClientPhoto, MobileNo, Gender, DOB,CreatedTime,UserProfileID) VALUES (@Biomatric,  @FristName, @LastName, @ParentsName,@ClientPhoto, @MobileNo, @Gender, @DOB, @CreatedTime,@UserProfileID)";
 
                         cmd.Parameters.AddWithValue("@Biomatric", data.BiomatricLogId);
                         cmd.Parameters.AddWithValue("@FristName", data.fname);
@@ -266,6 +266,7 @@ namespace IMIDesktopApp
                         cmd.Parameters.AddWithValue("@CreatedTime", data.CreatedTime);
                         cmd.Parameters.AddWithValue("@MobileNo", data.mobile);
                         cmd.Parameters.AddWithValue("@Gender", data.gender);
+                        cmd.Parameters.AddWithValue("@UserProfileID", Guid.NewGuid());
 
                         var cityValue = string.IsNullOrWhiteSpace(data.city) ? DBNull.Value : (object)data.city;
                         cmd.Parameters.Add("@City", SqlDbType.VarChar).Value = cityValue;
