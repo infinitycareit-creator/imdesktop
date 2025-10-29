@@ -27,8 +27,8 @@ namespace IMIDesktopApp
         private void btnsubmit_Click(object sender, EventArgs e)
         {
             string biometricId = txtBiometricid.Text;
-
-            using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString))
+            string connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
+            using (SqlConnection connection = new SqlConnection(connStr))
             {
                 string query = "SELECT COUNT(*) FROM ClientInformation WHERE Biomatric = @Biomatric";
 
@@ -211,6 +211,7 @@ namespace IMIDesktopApp
             try
             {
                 string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
                 using (SqlConnection con = new SqlConnection(connStr))
                 {
                     using (SqlCommand cmd = con.CreateCommand())
@@ -249,6 +250,8 @@ namespace IMIDesktopApp
             try
             {
                 string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
+
                 using (SqlConnection con = new SqlConnection(connStr))
                 {
                     using (SqlCommand cmd = con.CreateCommand())
@@ -293,8 +296,8 @@ namespace IMIDesktopApp
         public bool AddUserProfile(UserModel data)
         {
 
-
-            using (SqlConnection conn = new SqlConnection(ConfigurationManager.ConnectionStrings["MsSqlConnection"].ConnectionString))
+            string connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
+            using (SqlConnection conn = new SqlConnection(connStr))
             {
                 conn.Open();
                 SqlCommand cmd = new SqlCommand(@"
@@ -406,6 +409,7 @@ namespace IMIDesktopApp
             try
             {
                 string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
                 using (SqlConnection con = new SqlConnection(connStr))
                 {
                     using (SqlCommand cmd = con.CreateCommand())
@@ -442,6 +446,7 @@ namespace IMIDesktopApp
             try
             {
                 string connStr = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
                 using (SqlConnection con = new SqlConnection(connStr))
                 {
                     using (SqlCommand cmd = con.CreateCommand())

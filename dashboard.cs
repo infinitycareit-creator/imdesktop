@@ -195,6 +195,7 @@ namespace IMIDesktopApp
             fingureprintModel fingureprintModel = new fingureprintModel();
             if (Session.elementID == "btnLHThumbLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 1;
@@ -202,10 +203,12 @@ namespace IMIDesktopApp
                 fingureprintModel.FingerprintImage = ConvertBitmapToBytes(bitmap);
                 picLthumbL.Image = new Bitmap(bitmap, picLthumbL.Size);
                 picAllscan.Invoke((MethodInvoker)delegate { picAllscan.Image = new Bitmap(bitmap, largeimagewidth, largeimageHeight); });
+
                 return fingureprintModel;
             }
             else if (Session.elementID == "btnLHThumbCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 1;
@@ -217,6 +220,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHThumbRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 1;
@@ -228,6 +232,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHIndexLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 2;
@@ -239,6 +244,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHIndexCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 2;
@@ -250,6 +256,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHIndexRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 2;
@@ -261,6 +268,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHMiddleLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 3;
@@ -272,6 +280,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHMiddleCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 3;
@@ -283,6 +292,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHTMiddleRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 3;
@@ -294,6 +304,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHRingLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 4;
@@ -305,6 +316,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHRingCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 4;
@@ -316,6 +328,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHRingRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 4;
@@ -327,6 +340,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHLittleLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 5;
@@ -338,6 +352,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHLittleCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 5;
@@ -349,6 +364,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnLHLittleRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 2;
                 fingureprintModel.FingerType = 5;
@@ -360,6 +376,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHThumbLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 1;
@@ -371,6 +388,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHThumbCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 1;
@@ -382,6 +400,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHThumbRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 1;
@@ -393,6 +412,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHIndexLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 2;
@@ -404,6 +424,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHIndexCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 2;
@@ -415,6 +436,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHIndexRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 2;
@@ -426,6 +448,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHMiddleLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 3;
@@ -437,6 +460,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHMiddleCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 3;
@@ -448,6 +472,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHMiddleRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 3;
@@ -459,6 +484,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHRingLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 4;
@@ -470,6 +496,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHRingCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 4;
@@ -481,6 +508,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHRingRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 4;
@@ -492,6 +520,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHLittleLS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 5;
@@ -503,6 +532,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHLittleCS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 5;
@@ -514,6 +544,7 @@ namespace IMIDesktopApp
             }
             else if (Session.elementID == "btnRHLittleRS")
             {
+               bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
                 fingureprintModel.CreatedTime = System.DateTime.Now;
                 fingureprintModel.Hand = 1;
                 fingureprintModel.FingerType = 5;
@@ -846,8 +877,10 @@ namespace IMIDesktopApp
         {
             MakeReport(Session.elementID);
         }
+
         public byte[] ConvertBitmapToBytes(Bitmap bitmap)
         {
+          
             using (MemoryStream stream = new MemoryStream())
             {
                 bitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
@@ -892,6 +925,7 @@ namespace IMIDesktopApp
             {
 
                 string connectionString = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+                connectionString = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     using (SqlCommand cmd = con.CreateCommand())
@@ -936,7 +970,8 @@ namespace IMIDesktopApp
             // static part of the file name
             string user = "user";
             string hand, fingerType, positionOfFingerprint;
-            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString))
+            string connectionString = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
+            using (SqlConnection con = new SqlConnection(connectionString))
             {
                 con.Open();
 
@@ -1032,7 +1067,8 @@ namespace IMIDesktopApp
         private byte[] GetFingerPrintImage(int? hand, int? fingerType, int? positionOfFingerprint)
         {
             byte[] imageData = null;
-            string connectionString = ConfigurationManager.ConnectionStrings["IMIDatabaseEntities1"].ConnectionString;
+            string connStr = "Data Source=13.204.16.75;Initial Catalog=imiMappingDb;User ID=infinitycare;Password=Vishal@p$M12;MultipleActiveResultSets=True;";
+            string connectionString = connStr;
             using (SqlConnection con = new SqlConnection(connectionString))
             {
                 con.Open();

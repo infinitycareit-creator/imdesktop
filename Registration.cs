@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.IO;
+using System.IO.Pipelines;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -156,8 +157,8 @@ namespace IMIDesktopApp
         private void btnSaveImage_Click(object sender, EventArgs e)
         {
 
-           // string folderPath = Path.Combine(Application.StartupPath, "OfflineData");
-           // Directory.CreateDirectory(folderPath);
+            string folderPath1 = Path.Combine(Application.StartupPath, "OfflineData");
+            Directory.CreateDirectory(folderPath1);
 
             if (picCamera.Image != null)
             {
@@ -266,6 +267,21 @@ namespace IMIDesktopApp
         private void monthCalendar1_DateChanged(object sender, DateRangeEventArgs e)
         {
            // monthCalendar1.Visible = false;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
+                ofd.Title = "Select an Image";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    picCamera.Image = Image.FromFile(ofd.FileName);
+                }
+                UserImageBytes = ConvertBitmapToBytes((Bitmap)picCamera.Image);
+            }
         }
     }
 }
